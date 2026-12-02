@@ -76,7 +76,7 @@ const MessageBubble = ({ type, content, isTyping = false }: MessageBubbleProps) 
     };
 
     try {
-      await html2pdf().from(pdfRef.current).set(options as Parameters<ReturnType<typeof html2pdf>['set']>[0]).save();
+      await html2pdf().from(pdfRef.current).set(options as never).save();
     } catch (error) {
       console.error('Erro ao gerar PDF:', error);
       alert('Erro ao gerar o PDF. Tenta novamente.');

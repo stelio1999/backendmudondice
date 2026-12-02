@@ -79,7 +79,7 @@ const ExamInterface = ({ exam, originalCommand, onClose }: ExamInterfaceProps) =
     };
 
     try {
-      await html2pdf().from(element).set(options as Parameters<ReturnType<typeof html2pdf>['set']>[0]).save();
+      await html2pdf().from(element).set(options as never).save();
     } catch (error) {
       console.error('Erro ao gerar PDF:', error);
       alert('Erro ao gerar o PDF. Tenta novamente.');
