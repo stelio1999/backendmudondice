@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import { forwardRef } from 'react';
 
 interface Question {
   type: 'multiple_choice' | 'true_false' | 'short_answer';

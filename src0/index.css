@@ -1,0 +1,149 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=BBH+Bogle&family=Inter:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #e0e5e9;
+  --surface: #ffffff;
+  --surface-2: #d1d8de;
+  --line: rgb(0 78 100 / .14);
+  --fg: #004e64;
+  --muted: #4a6d7c;
+  --accent: #004e64;
+  --accent-hover: #00607a;
+  --accent-soft: #cfdbe1;
+  --accent-ink: #003646;
+  --nav-bg: rgb(255 255 255 / .7);
+  --scroll-track: #f0f0f0;
+  --scroll-thumb: #cccccc;
+}
+
+.dark,
+[data-theme='dark'] {
+  --bg: #111111;
+  --surface: #1a1a1a;
+  --surface-2: #262626;
+  --line: rgb(255 255 255 / .12);
+  --fg: #f0f0f0;
+  --muted: #9ca3af;
+  --accent: #0093bc;
+  --accent-hover: #33aed0;
+  --accent-soft: #0d2c36;
+  --accent-ink: #0093bc;
+  --nav-bg: rgb(0 0 0 / .45);
+  --scroll-track: #0d0d0d;
+  --scroll-thumb: #333333;
+}
+
+@theme inline {
+  --font-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: Rajdhani, Helvetica, sans-serif;
+  --font-display: 'BBH Bogle', 'Franklin Gothic Medium', sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+
+  --color-brand-50: var(--accent-soft);
+  --color-brand-100: var(--accent-soft);
+  --color-brand-500: var(--accent);
+  --color-brand-600: var(--accent);
+  --color-brand-700: var(--accent-hover);
+  --color-brand-900: var(--accent-ink);
+}
+
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+@keyframes popIn { from { opacity: 0; transform: scale(.98) } to { opacity: 1; transform: none } }
+@keyframes blink { 0%, 80%, 100% { opacity: .25 } 40% { opacity: 1 } }
+@utility animate-fade-in { animation: fadeIn .3s ease-out both; }
+@utility animate-slide-up { animation: riseIn .35s ease-out both; }
+@utility animate-in { animation: popIn .14s ease-out both; }
+
+html { background: var(--bg); scroll-behavior: smooth; }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--scroll-track); }
+::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 8px; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .2s ease, color .2s ease;
+}
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: var(--accent-soft); color: var(--accent-ink); }
+
+@layer base {
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.01em; }
+  p, span, button, a, label, li { font-family: var(--font-body); }
+  p, li { font-size: 1.0625rem; }
+  textarea, input { font-family: var(--font-sans); }
+}
+
+@layer components {
+  .card, .glass {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+  }
+
+  .btn-primary, .btn-secondary, .btn-ghost, .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition
+           disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary { @apply bg-fg text-bg hover:opacity-85; }
+  .btn-secondary { @apply border border-line bg-surface text-fg hover:bg-surface-2; }
+  .btn-ghost { @apply text-muted hover:bg-surface-2 hover:text-fg; }
+  .btn-danger { @apply bg-red-600 text-white hover:bg-red-700; }
+
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-[0.18em] text-muted; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.3em] text-muted; }
+
+  .input {
+    @apply w-full rounded-2xl border border-line bg-surface px-4 py-3 text-[15px] text-fg transition
+           placeholder:text-muted/70 focus:border-fg/40 focus:outline-none focus:ring-4 focus:ring-fg/5;
+  }
+
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium; }
+  .badge-brand { @apply bg-brand-50 text-brand-900; }
+  .badge-success { @apply bg-brand-50 text-brand-900; }
+
+  .composer {
+    @apply flex w-full flex-col rounded-[28px] border border-line bg-surface px-3 pb-2.5 pt-3 transition;
+    box-shadow: 0 6px 24px rgb(0 78 100 / .08);
+  }
+  .composer:focus-within {
+    border-color: color-mix(in srgb, var(--fg) 28%, var(--line));
+    box-shadow: 0 10px 34px rgb(0 78 100 / .14);
+  }
+  .composer-field {
+    @apply block max-h-52 min-h-7 w-full resize-none bg-transparent px-3 text-[15px] leading-7 text-fg
+           placeholder:text-muted/70 focus:outline-none;
+  }
+  .composer-send {
+    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-fg text-bg transition
+           hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-25;
+  }
+  .composer-tool {
+    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted transition
+           hover:bg-surface-2 hover:text-fg disabled:opacity-40;
+  }
+}
+
+.scrollbar-thin::-webkit-scrollbar { width: 6px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: var(--scroll-track); }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 10px; }
+.scrollbar-thin::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+.dot { animation: blink 1.2s infinite ease-in-out; }
+.dot:nth-child(2) { animation-delay: .15s; }
+.dot:nth-child(3) { animation-delay: .3s; }

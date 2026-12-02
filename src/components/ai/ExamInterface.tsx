@@ -63,7 +63,7 @@ const ExamInterface = ({ exam, originalCommand, onClose }: ExamInterfaceProps) =
     const options = {
       margin: 0,
       filename,
-      image: { type: 'jpeg', quality: 0.98 },
+      image: { type: 'jpeg' as const, quality: 0.98 },
       html2canvas: {
         scale: 2,
         useCORS: true,
@@ -79,7 +79,7 @@ const ExamInterface = ({ exam, originalCommand, onClose }: ExamInterfaceProps) =
     };
 
     try {
-      await html2pdf().from(element).set(options).save();
+      await html2pdf().from(element).set(options as Parameters<ReturnType<typeof html2pdf>['set']>[0]).save();
     } catch (error) {
       console.error('Erro ao gerar PDF:', error);
       alert('Erro ao gerar o PDF. Tenta novamente.');

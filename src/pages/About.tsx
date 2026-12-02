@@ -1,11 +1,8 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import GlassCard from '../components/layout/GlassCard';
 import {
   DocumentArrowUpIcon,
-  AcademicCapIcon,
   CpuChipIcon,
-  CheckCircleIcon,
   BookOpenIcon,
   WrenchScrewdriverIcon,
   LightBulbIcon
